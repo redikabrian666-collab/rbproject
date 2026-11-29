@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RB Project — Produksi Konten Edukasi</title>
+<meta name="description" content="RB Project adalah sistem produksi konten edukasi pendek berbahasa Indonesia, dijalankan oleh Redika Brian.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="id">
+<header><div class="wrap bar">
+  <a class="logo" href="index.html"><span class="mark">RB</span> RB Project</a>
+  <nav>
+    <a href="index.html" class="on"><span data-id>Beranda</span><span data-en>Home</span></a>
+    <a href="privacy.html"><span data-id>Kebijakan Privasi</span><span data-en>Privacy</span></a>
+    <a href="terms.html"><span data-id>Syarat Layanan</span><span data-en>Terms</span></a>
+    <span class="lang"><button onclick="setL('id')" id="bid" class="on">ID</button><button onclick="setL('en')" id="ben">EN</button></span>
+  </nav>
+</div></header>
+
+<div class="wrap">
+  <h1><span data-id>Produksi konten edukasi pendek, dikerjakan secara teratur.</span><span data-en>Short educational content, produced on a steady schedule.</span></h1>
+  <p class="lead" data-id>RB Project adalah sistem produksi konten milik perorangan yang dijalankan oleh Redika Brian, seorang guru di Indonesia. Sistem ini menyiapkan video pendek berbahasa Indonesia bertema edukasi dan informasi umum, lalu menerbitkannya ke kanal milik operator sendiri.</p>
+  <p class="lead" data-en>RB Project is a single-operator content production system run by Redika Brian, a teacher in Indonesia. It prepares short Indonesian-language videos on educational and general-information topics, and publishes them to the operator's own channels.</p>
+  <p class="meta"><span data-id>Dioperasikan dari Indonesia · Terakhir diperbarui 29 November 2026</span><span data-en>Operated from Indonesia · Last updated 29 November 2026</span></p>
+
+  <h2><span data-id>Apa yang dikerjakan sistem ini</span><span data-en>What the system does</span></h2>
+  <div class="card">
+    <h3><span data-id>Menyusun naskah</span><span data-en>Drafting the script</span></h3>
+    <p data-id>Topik dipilih dari tren pencarian publik, lalu naskah pendek disusun dengan bantuan model bahasa. Operator menetapkan sudut pandang, memeriksa isinya, dan bertanggung jawab atas hasil akhirnya.</p>
+    <p data-en>Topics are drawn from public search trends, and a short script is drafted with the help of a language model. The operator sets the angle, reviews the content, and is responsible for the final result.</p>
+  </div>
+  <div class="card">
+    <h3><span data-id>Merakit video</span><span data-en>Assembling the video</span></h3>
+    <p data-id>Narasi dibacakan dengan suara sintetis berlisensi, dipadukan dengan rekaman stok berlisensi bebas, lalu dirakit menjadi video vertikal bersubtitel.</p>
+    <p data-en>The narration is read by a licensed synthetic voice, combined with royalty-free stock footage, and assembled into a vertical video with subtitles.</p>
+  </div>
+  <div class="card">
+    <h3><span data-id>Menerbitkan ke kanal sendiri</span><span data-en>Publishing to its own channels</span></h3>
+    <p data-id>Hasilnya diterbitkan ke kanal YouTube dan TikTok milik operator. Sistem ini tidak menerbitkan ke akun milik orang lain dan tidak menerima pengguna dari luar.</p>
+    <p data-en>The result is published to the operator's own YouTube and TikTok channels. The system does not publish to anyone else's account and does not accept outside users.</p>
+  </div>
+
+  <h2><span data-id>Keterbukaan soal AI</span><span data-en>Being open about AI</span></h2>
+  <p data-id>Sebagian naskah, suara narasi, dan pemilihan visual pada konten RB Project dibuat dengan bantuan kecerdasan buatan. Hal ini diungkapkan melalui penanda konten buatan AI pada setiap platform yang menyediakannya, termasuk YouTube dan TikTok. Operator memeriksa setiap video sebelum terbit.</p>
+  <p data-en>Parts of the script, the narration voice, and the visual selection in RB Project content are produced with the help of artificial intelligence. This is disclosed using each platform's AI-generated content label where one is available, including on YouTube and TikTok. The operator reviews every video before it goes out.</p>
+
+  <h2><span data-id>Lingkup aplikasi TikTok</span><span data-en>Scope of the TikTok application</span></h2>
+  <p data-id>Aplikasi RB Project Produksi dipakai semata-mata untuk mengirim video hasil produksi ke draf akun TikTok milik operator sendiri, memakai izin <code>video.upload</code> dan <code>user.info.basic</code>. Aplikasi ini tidak membaca konten pengguna lain, tidak mengumpulkan data dari publik, dan tidak ditawarkan kepada pihak ketiga.</p>
+  <p data-en>The RB Project Produksi application is used solely to send produced videos to the drafts of the operator's own TikTok account, using the <code>video.upload</code> and <code>user.info.basic</code> scopes. It does not read other users' content, does not collect data from the public, and is not offered to third parties.</p>
+
+  <h2><span data-id>Kontak</span><span data-en>Contact</span></h2>
+  <p><span data-id>Pertanyaan, keberatan, atau permintaan terkait konten dan data dapat dikirim ke</span><span data-en>Questions, objections, or requests regarding content and data can be sent to</span> <a href="mailto:brianputraaa30@gmail.com">brianputraaa30@gmail.com</a>.</p>
+</div>
+
+<footer><div class="wrap">
+  <p>© 2026 RB Project · Redika Brian · Indonesia</p>
+  <p><a href="privacy.html"><span data-id>Kebijakan Privasi</span><span data-en>Privacy Policy</span></a> · <a href="terms.html"><span data-id>Syarat Layanan</span><span data-en>Terms of Service</span></a></p>
+</div></footer>
+
+<script>
+function setL(l){document.body.className=l;document.documentElement.lang=l;
+ document.getElementById('bid').className=l==='id'?'on':'';
+ document.getElementById('ben').className=l==='en'?'on':'';
+ try{localStorage.setItem('rb_lang',l)}catch(e){}}
+try{var s=localStorage.getItem('rb_lang');if(s)setL(s)}catch(e){}
+</script>
+</body></html>

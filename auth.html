@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Izin Diterima — RB Project</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+<style>
+.code{background:#10151c;border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0;
+ font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--gold);word-break:break-all;user-select:all}
+.btn{background:var(--gold);color:#1a1205;border:0;border-radius:10px;padding:11px 20px;
+ font:700 15px inherit;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.ok{color:#5ac77f}.bad{color:#ff7b72}
+</style>
+</head>
+<body class="id">
+<header><div class="wrap bar">
+  <a class="logo" href="index.html"><span class="mark">RB</span> RB Project</a>
+  <nav>
+    <a href="index.html"><span data-id>Beranda</span><span data-en>Home</span></a>
+    <a href="privacy.html"><span data-id>Kebijakan Privasi</span><span data-en>Privacy</span></a>
+    <a href="terms.html"><span data-id>Syarat Layanan</span><span data-en>Terms</span></a>
+    <span class="lang"><button onclick="setL('id')" id="bid" class="on">ID</button><button onclick="setL('en')" id="ben">EN</button></span>
+  </nav>
+</div></header>
+
+<div class="wrap">
+  <h1 id="judul">…</h1>
+  <p class="lead" id="pesan"></p>
+  <div id="kotak" style="display:none">
+    <div class="code" id="kode"></div>
+    <button class="btn" onclick="salin()" id="tombol">
+      <span data-id>Salin kode</span><span data-en>Copy code</span></button>
+    <p class="meta" style="margin-top:22px">
+      <span data-id>Tempelkan kode ini ke Terminal saat skrip memintanya. Kode hanya berlaku beberapa menit.</span>
+      <span data-en>Paste this code into Terminal when the script asks for it. The code is valid for only a few minutes.</span></p>
+  </div>
+  <div class="card" style="margin-top:34px">
+    <h3><span data-id>Halaman apa ini?</span><span data-en>What is this page?</span></h3>
+    <p data-id>Halaman ini menerima balasan izin dari TikTok setelah operator menyetujui akses, lalu menampilkan kode izinnya agar bisa dipindahkan ke aplikasi. Halaman ini tidak menyimpan apa pun, tidak mengirim data ke mana pun, dan bekerja sepenuhnya di dalam peramban Anda.</p>
+    <p data-en>This page receives the authorisation response from TikTok after the operator approves access, and displays the authorisation code so it can be moved into the application. It stores nothing, sends nothing anywhere, and runs entirely inside your browser.</p>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <p>© 2026 RB Project · Redika Brian · Indonesia</p>
+</div></footer>
+
+<script>
+function setL(l){document.body.className=l;document.documentElement.lang=l;
+ document.getElementById('bid').className=l==='id'?'on':'';
+ document.getElementById('ben').className=l==='en'?'on':'';
+ try{localStorage.setItem('rb_lang',l)}catch(e){}}
+try{var s=localStorage.getItem('rb_lang');if(s)setL(s)}catch(e){}
+
+var q=new URLSearchParams(location.search);
+var code=q.get('code'), err=q.get('error'), desc=q.get('error_description');
+var id=document.body.className==='id';
+var J=document.getElementById('judul'), P=document.getElementById('pesan');
+if(code){
+  J.textContent='Izin diterima';
+  J.className='ok';
+  P.textContent='Salin kode di bawah ini, lalu kembali ke Terminal.';
+  document.getElementById('kotak').style.display='block';
+  document.getElementById('kode').textContent=code;
+}else if(err){
+  J.textContent='Izin ditolak';
+  J.className='bad';
+  P.textContent=(desc||err);
+}else{
+  J.textContent='Menunggu izin';
+  P.textContent='Halaman ini terbuka sendiri setelah Anda menyetujui akses di TikTok. Kalau Anda membukanya langsung, tidak ada yang perlu dilakukan di sini.';
+}
+function salin(){
+  var t=document.getElementById('kode').textContent;
+  navigator.clipboard.writeText(t).then(function(){
+    var b=document.getElementById('tombol');
+    b.textContent='Tersalin'; setTimeout(function(){location.reload()},1400);
+  }).catch(function(){ alert('Salin manual: sorot kodenya lalu tekan Command+C'); });
+}
+</script>
+</body></html>
